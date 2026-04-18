@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-base: #F1F5F9;
+  --color-bg-surface: #FFFFFF;
+  --color-bg-elevated: #F8FAFC;
+  
+  --color-text-primary: #0F172A;
+  --color-text-secondary: #64748B;
+  --color-text-muted: #94A3B8;
+  --color-text-disabled: #CBD5E1;
+  
+  --color-accent-primary: #0D9488;
+  --color-accent-secondary: #0F172A;
+  --color-accent-tertiary: #CCFBF1;
+  
+  --color-semantic-positive: #059669;
+  --color-semantic-negative: #DC2626;
+  --color-semantic-warning: #D97706;
+  --color-semantic-neutral: #0284C7;
+  
+  --color-border-subtle: #E2E8F0;
+  --color-border-default: #CBD5E1;
+  --color-border-strong: #94A3B8;
+
+  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-bg-base text-text-primary font-sans antialiased;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-bg-surface border border-border-subtle shadow-sm transition-colors duration-200;
+  }
+  .glass-panel:hover {
+    @apply border-accent-primary;
+  }
+  .display-headline {
+    @apply font-sans font-extrabold tracking-tight text-text-primary;
+    font-size: clamp(40px, 5vw, 64px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .section-title {
+    @apply font-sans font-bold tracking-tight text-text-primary mb-6;
+    font-size: clamp(28px, 3.5vw, 40px);
+    letter-spacing: -0.01em;
+  }
+  .subsection-title {
+    @apply font-sans font-bold text-text-primary;
+    font-size: clamp(20px, 2.5vw, 24px);
+  }
+  .body-text {
+    @apply font-sans text-text-secondary leading-relaxed;
+    font-size: clamp(16px, 1.25vw, 18px);
+  }
+}
